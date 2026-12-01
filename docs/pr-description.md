@@ -10,7 +10,7 @@ AI assistance was used for requirements analysis, planning, design, implementati
 All generated changes and supporting evidence must be reviewed and validated by a human before approval and merging.
 
 ## Summary
-Builds the approved browser-only TODO task creation flow with title validation, local persistence, safe rendering, and recovery from storage failures. It also incorporates Rajesh's SDLC workflow feedback: stage documentation, bounded retry guidance, six domain skills, and the required AI-assisted PR disclosure. See the [Create a TODO Task story](../user-story-create-todo-task.md).
+Builds the approved browser-only TODO task creation flow with title validation, local persistence, safe rendering, and recovery from storage failures. It also incorporates Rajesh's SDLC workflow feedback: stage documentation, bounded retry guidance, six domain skills, and the required AI-assisted PR disclosure. The extracted story source is [EPMCDMETST-72039](../user-story/_extracted.md), covering optional task due dates and overdue identification.
 
 ## Changes Made
 - `.env.example` — added — documents that the application requires no environment variables or credentials (T-03, NFR-8).

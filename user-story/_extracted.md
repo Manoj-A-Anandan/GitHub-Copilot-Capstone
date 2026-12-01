@@ -1,118 +1,159 @@
-Source: user-story-create-todo-task.md   Extracted: 2026-11-19   Method: direct Markdown read
+Source: EPMCDMETST-72039   Extracted: 2026-12-01   Method: pasted Jira issue fallback
 
-# User Story: Create a TODO Task
+## User Story
 
-## 1. User Story
+As a person managing daily tasks,
 
-As a TODO application user,
+I want to assign an optional due date to a task and identify when it becomes overdue,
 
-I want to create a task by entering a task title,
+So that I can prioritize upcoming work, track deadlines, and avoid missing important tasks.
 
-So that I can keep track of the activities I need to complete.
+## Background
 
-## 2. Background
+Daylight ToDo currently allows users to create, complete, delete, and filter tasks. However, it does not support due dates or deadline tracking.
 
-The TODO application allows users to manage their daily activities.
-Users need the ability to add new tasks to their task list through a
-simple interface.
+Introducing optional due dates will improve task management by allowing users to plan activities around deadlines while keeping task creation simple for users who do not need deadlines.
 
-## 3. Functional Requirements
+The application should also visually distinguish overdue tasks without affecting existing task management functionality.
 
-1. The application must provide an input field to enter a task title.
-2. The application must provide an **Add Task** button.
-3. Users must be able to create a task by entering a title and clicking
-   the **Add Task** button.
-4. The task title must not be empty or contain only whitespace.
-5. Newly created tasks must appear immediately in the task list.
-6. Each newly created task must have an incomplete status by default.
-7. The application must clear the input field after successfully
-   creating a task.
-8. Tasks must persist in browser local storage.
-9. Existing tasks must remain available after refreshing the browser.
+## 2. Acceptance Criteria
 
-## 4. Acceptance Criteria
+AC1 – Add an Optional Due Date
 
-### Scenario 1: Successfully Create a Task
+Given I am creating a new task,
 
-**Given** I am on the TODO application page
+When I select a due date and submit the task,
 
-**When** I enter "Complete Java revision" in the task input field
+Then the task should be saved with the selected due date.
 
-**And** I click the Add Task button
+AC2 – Allow Tasks Without Due Dates
 
-**Then** the task "Complete Java revision" should appear in the task
-list
+Given I am creating a new task,
 
-**And** the task should have an incomplete status.
+When I submit the task without selecting a due date,
 
-### Scenario 2: Prevent Empty Task Creation
+Then the task should be saved successfully without a due date,
 
-**Given** I am on the TODO application page
+And no due-date label should be displayed.
 
-**When** I leave the task input field empty
+AC3 – Display the Due Date
 
-**And** I click the Add Task button
+Given a task has an assigned due date,
 
-**Then** the application should not create a task
+When I view the task in the task list,
 
-**And** an appropriate validation message should be displayed.
+Then the due date should be displayed in a consistent, readable format (DD MMM YYYY).
 
-### Scenario 3: Prevent Whitespace-Only Task Creation
+AC4 – Identify Overdue Tasks
 
-**Given** I am on the TODO application page
+Given a task has a due date earlier than the current local calendar date,
 
-**When** I enter only whitespace in the task input field
+And the task is incomplete,
 
-**And** I click the Add Task button
+When I view the task list,
 
-**Then** the application should not create a task
+Then the task should be visibly marked as overdue.
 
-**And** an appropriate validation message should be displayed.
+AC5 – Do Not Mark Completed Tasks as Overdue
 
-### Scenario 4: Clear Input After Task Creation
+Given a task has a due date earlier than the current local calendar date,
 
-**Given** I am on the TODO application page
+And the task is completed,
 
-**When** I enter a valid task title
+When I view the task list,
 
-**And** I click the Add Task button
+Then the task should not be marked as overdue.
 
-**Then** the task should be added successfully
+AC6 – Handle Tasks Due Today
 
-**And** the input field should be cleared.
+Given a task has a due date equal to the current local calendar date,
 
-### Scenario 5: Persist Tasks After Browser Refresh
+When I view the task list,
 
-**Given** I have successfully created a task
+Then the task should not be marked as overdue.
 
-**When** I refresh the browser
+AC7 – Persist Due Dates
 
-**Then** the previously created task should still appear in the task
-list.
+Given I have created a task with a due date,
 
-## 5. Non-Functional Requirements
+When I reload or reopen the application,
 
-1. The application should have a simple and user-friendly interface.
-2. Task creation should provide immediate feedback.
-3. The application should work on desktop and mobile layouts.
-4. Task data should be stored locally in the browser.
-5. Existing task data should not be lost during normal browser
-   refreshes.
+Then the task and its assigned due date should remain available.
 
-## 6. Out of Scope
+AC8 – Preserve Existing Functionality
 
-- Editing existing tasks
-- Deleting tasks
-- Marking tasks as completed
-- Task due dates and reminders
-- User authentication
-- Server-side database integration
+Given tasks have been created with or without due dates,
 
-## 7. Dependencies and Assumptions
+When I use task completion, deletion, or the All, To do, and Done filters,
 
-1. The application is a local, single-user TODO application.
-2. The browser supports JavaScript and local storage.
-3. No backend or external database is required.
+Then all existing controls should continue to function correctly.
+
+AC9 – Maintain Existing Task Compatibility
+
+Given tasks were created before the due-date feature was introduced,
+
+When I open the application,
+
+Then those tasks should remain available without requiring a due date,
+
+And no existing task data should be lost.
+
+## 3. Functional Scope
+
+The feature includes:
+
+- Adding an optional date input to the task creation interface.
+- Allowing users to save tasks with or without due dates.
+- Storing due dates alongside task information in browser local storage.
+- Displaying assigned due dates in the task list.
+- Visually identifying overdue incomplete tasks.
+- Excluding completed tasks from overdue identification.
+- Maintaining compatibility with existing tasks and functionality.
+
+## 4. Out of Scope
+
+The following features are not included:
+
+- Due-date notifications or reminders.
+- Recurring tasks.
+- Editing or changing due dates after task creation.
+- Calendar integration.
+- Email or push notifications.
+- Advanced deadline-based filtering or sorting.
+
+## 5. Definition of Done
+
+- All acceptance criteria are implemented and pass validation.
+- Users can create tasks with optional due dates.
+- Tasks without due dates continue to work as before.
+- Due dates are displayed in a consistent and readable format.
+- Overdue status is correctly calculated using the local calendar date.
+- Completed tasks are never marked as overdue.
+- Due dates persist after application reload.
+- Existing task data remains compatible.
+- All, To do, and Done filters continue to work correctly.
+- Task completion and deletion functionality remain unaffected.
+- The interface is usable on desktop and mobile devices.
+- Functional, regression, and boundary test scenarios are validated.
+
+## 6. Dependencies
+
+- Existing task creation functionality.
+- Browser local storage implementation.
+- Existing task completion and filtering logic.
+- Task list user interface.
+
+## 7. Business Value
+
+This enhancement improves the usefulness of Daylight ToDo by introducing deadline awareness without making task creation mandatory or complicated.
+
+Users can better prioritize work, identify missed deadlines, and maintain visibility into upcoming responsibilities while continuing to use the existing task management experience.
+
+## 8. Design Clarifications
+
+- The overdue indicator should use a visually distinguishable badge or label with sufficient contrast and accessible text. The exact visual styling can be decided by the Architecture Designer based on the existing UI.
+- Changing an existing task's due date is out of scope.
+- Advanced deadline sorting and filtering are out of scope and may be considered in a future enhancement.
 
 ## Intake Notes
 
