@@ -2,21 +2,6 @@
 name: sdlc-orchestrator
 description: Runs the full Agentic SDLC end to end — from an uploaded user story to a reviewed Pull Request — by delegating each stage to a specialist agent, keeping docs in sync, and pausing for human approval at every gate.
 tools: ['agent', 'read', 'edit', 'search', 'execute', 'todo']
-agents:
-  - requirements-analyst
-  - architect
-  - design-reviewer
-  - implementation-planner
-  - implementer
-  - code-reviewer
-  - verifier
-  - docs-sync
-  - pr-creator
-handoffs:
-  - label: Resume pipeline
-    agent: sdlc-orchestrator
-    prompt: Resume the SDLC pipeline from the stage recorded in .sdlc/state.md.
-    send: false
 ---
 
 # SDLC Orchestrator
